@@ -1,0 +1,101 @@
+{
+  "grant": {
+    "dashboards": [],
+    "reports": [],
+    "workbooks": [],
+    "models": [],
+    "datamarts": [],
+    "artifacts": [
+      {
+        "id": 1,
+        "artifactObjectId": "00000000-0000-0000-0000-000000000002",
+        "userObjectId": "00000000-0000-0000-0000-00000000000a",
+        "userId": null,
+        "groupId": null,
+        "groupObjectId": null,
+        "isServicePrincipal": true,
+        "permissions": 65,
+        "artifactPermissions": 9
+      },
+      {
+        "id": 1,
+        "artifactObjectId": "00000000-0000-0000-0000-000000000002",
+        "userObjectId": "00000000-0000-0000-0000-00000000000b",
+        "userId": null,
+        "groupId": null,
+        "groupObjectId": null,
+        "isServicePrincipal": true,
+        "permissions": 65,
+        "artifactPermissions": 9
+      },
+      {
+        "id": 700,
+        "artifactObjectId": "00000000-0000-0000-0000-000000000003",
+        "userObjectId": "00000000-0000-0000-0000-00000000000a",
+        "userId": null,
+        "groupId": null,
+        "groupObjectId": null,
+        "isServicePrincipal": true,
+        "permissions": 1,
+        "artifactPermissions": 0
+      },
+      {
+        "id": 700,
+        "artifactObjectId": "00000000-0000-0000-0000-000000000003",
+        "userObjectId": "00000000-0000-0000-0000-00000000000b",
+        "userId": null,
+        "groupId": null,
+        "groupObjectId": null,
+        "isServicePrincipal": true,
+        "permissions": 1,
+        "artifactPermissions": 0
+      }
+    ]
+  },
+  "update": {
+    "dashboards": [],
+    "reports": [],
+    "workbooks": [],
+    "models": [],
+    "datamarts": [],
+    "artifacts": [
+      {
+        "artifactObjectId": "00000000-0000-0000-0000-000000000002",
+        "userId": 21,
+        "permissions": 1,
+        "artifactPermissions": 0
+      }
+    ]
+  },
+  "revoke": {
+    "dashboards": [],
+    "reports": [],
+    "workbooks": [],
+    "models": [],
+    "datamarts": [],
+    "artifacts": [
+      {
+        "artifactObjectId": "00000000-0000-0000-0000-000000000002",
+        "userId": 21,
+        "permissions": 0
+      },
+      {
+        "artifactObjectId": "00000000-0000-0000-0000-000000000002",
+        "userId": 22,
+        "permissions": 0
+      },
+      {
+        "id": 700,
+        "artifactObjectId": "00000000-0000-0000-0000-000000000003",
+        "userId": 21,
+        "permissions": 0
+      },
+      {
+        "id": 700,
+        "artifactObjectId": "00000000-0000-0000-0000-000000000003",
+        "userId": 22,
+        "permissions": 0
+      }
+    ]
+  }
+}

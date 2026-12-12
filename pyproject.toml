@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lakeper"
+dynamic = ["version"]
+description = "High-level Microsoft Fabric Lakehouse direct permission management for authorized labs"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "azure-identity>=1.19,<2",
+    "requests>=2.32,<3",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11"]
+
+[tool.hatch.version]
+path = "src/lakeper/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lakeper"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/lakeper",
+    "/README.md",
+    "/LICENSE",
+    "/env.example",
+    "/pyproject.toml",
+    "/examples/lakehouse_permissions.py",
+    "/examples/lakeper_demo.ipynb",
+    "/tools/check_har.py",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit", "tests/protocol"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
