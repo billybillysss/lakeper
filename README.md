@@ -4,17 +4,17 @@ Manage Microsoft Fabric Lakehouse permissions from Python.
 
 ## Why I built this
 
-I needed to manage Lakehouse data sharing in CI/CD without giving recipients a
-workspace role just to access one Lakehouse. Manual sharing in the Fabric portal
-didn't fit that workflow.
+I built `lakeper` to control Lakehouse data sharing in CI/CD without giving
+recipients a workspace role. Manual sharing in the Fabric portal didn't fit
+the deployment process.
 
-`lakeper` lets me define a recipient, grant access, list their permissions, and
-revoke access from Python. It manages direct assignments on the Lakehouse and its
-associated SQL analytics endpoint.
+The missing piece was an API workflow for direct permissions. This library lets
+me define recipients, inspect permissions, and grant or revoke access from Python
+on a Lakehouse and its associated SQL analytics endpoint.
 
-It uses the portal's undocumented metadata APIs. The caller still needs permission
-to manage sharing; Read access alone is not enough. This is not an authorization
-bypass, and it does not manage workspace roles or effective access.
+It uses the portal's undocumented metadata APIs and requires permission to manage
+sharing; Read access alone isn't enough. It manages direct assignments, not
+workspace roles or effective access, and does not bypass Fabric authorization.
 
 > **Experimental and unsupported:** these APIs may change. Validate in an approved
 > non-production workspace first. `grant()` and `revoke()` write immediately;
@@ -38,26 +38,19 @@ bypass, and it does not manage workspace roles or effective access.
 
 ## Install
 
-Requires **Python 3.13+**. From the repository root:
+Requires **Python 3.11+**. Add `lakeper` to your project with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv sync --group dev
+uv add lakeper
 ```
 
-Or install the local checkout with pip:
+Or install with pip:
 
 ```bash
-python -m pip install -e .
+python -m pip install lakeper
 ```
 
-To build and install a wheel in another Python 3.13+ environment:
-
-```bash
-uv build
-python -m pip install path/to/lakeper-0.1.0-py3-none-any.whl
-```
-
-The wheel contains the library, not the examples. There is no installed CLI.
+The package contains the library, not the repository examples. There is no installed CLI.
 
 ## Quick start
 
@@ -733,7 +726,7 @@ uv run --env-file .env --with jupyterlab --with ipykernel python -m jupyterlab e
 In PowerShell, use `Copy-Item env.example .env`.
 [`env.example`](env.example) documents required and optional settings.
 
-- Select a Python 3.13+ kernel. Configure `FABRIC_WORKSPACE_ID`,
+- Select a Python 3.11+ kernel. Configure `FABRIC_WORKSPACE_ID`,
   `FABRIC_LAKEHOUSE_ID`, and `FABRIC_USER_UPN`, or edit notebook configuration.
 - The notebook uses `DefaultAzureCredential` with browser sign-in as a fallback.
   Existing developer credentials must target the intended tenant; environment,
@@ -747,7 +740,10 @@ In PowerShell, use `Copy-Item env.example .env`.
 
 ## Development
 
+From a local checkout:
+
 ```bash
+uv sync --group dev
 uv run pytest -q
 uv run ruff check src/lakeper tests examples
 uv build
@@ -775,3 +771,30 @@ Remove-Item Env:LAKEPER_RUN_LIVE
 Only run against a tenant you are authorized to inspect. Without
 `LAKEPER_RUN_LIVE=1`, the integration test is skipped. No test command above applies
 live permission changes.
+
+### Publishing a release
+
+The [release workflow](.github/workflows/release.yml) publishes to PyPI when a
+GitHub Release is published, after tests pass on Python 3.11–3.14.
+
+One-time setup:
+
+1. Create a GitHub environment named `pypi` under repository **Settings →
+   Environments**. Add required reviewers if you want manual approval.
+2. Configure a PyPI Trusted Publisher for `lakeper` with owner `billybillysss`,
+   repository `lakeper`, workflow filename `release.yml`, and environment `pypi`.
+   For the first release, use PyPI's **Publishing → Add a new pending publisher**.
+   For an existing project, add it under the project's **Publishing** settings.
+   No PyPI API token or GitHub secret is required.
+
+For each release:
+
+1. Update `__version__` in `src/lakeper/__init__.py`, the single source of the
+   package version.
+2. Commit and push the changes, including the release workflow.
+3. Create and publish a GitHub Release targeting that commit with a matching tag,
+   such as `v0.1.0` for version `0.1.0` (the `v` prefix is optional).
+
+The workflow checks the tag, builds and validates the wheel and source
+distribution, then publishes them with Trusted Publishing. PyPI versions cannot
+be overwritten; use a new version for each release.
